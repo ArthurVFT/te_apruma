@@ -75,9 +75,9 @@ void PlayerDraw(void) {
         // quadro atual da folha, esticado para caber na hitbox.
         // O desenho original olha para a direita: espelha so quando anda para a esquerda.
         Rectangle source = {
-            player.facingLeft ? -(float)PLAYER_FRAME_W : (float)PLAYER_FRAME_W,
+            0.0f,
             (float)(player.frame * PLAYER_FRAME_H),
-            (float)PLAYER_FRAME_W,
+            player.facingLeft ? -(float)PLAYER_FRAME_W : (float)PLAYER_FRAME_W,
             (float)PLAYER_FRAME_H
         };
         Rectangle dest = { player.position.x, player.position.y,
@@ -89,7 +89,7 @@ void PlayerDraw(void) {
 
     // reserva: retangulos, caso a imagem nao carregue
     DrawRectangleV(player.position, player.size, player.color);                       // corpo
-    DrawRectangle(player.position.x + 5, player.position.y - 10, 20, 10, DARKBLUE);   // cabeca
+    DrawRectangle((int)player.position.x + 5, (int)player.position.y - 10, 20, 10, DARKBLUE);   // cabeca
 }
 
 void PlayerClose(void) {
